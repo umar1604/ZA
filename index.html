@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Birthday Surprise</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: 'Arial', sans-serif;
+      background: linear-gradient(#ffe6f2, #fff0f5);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      overflow: hidden;
+      flex-direction: column;
+      position: relative;
+    }
+
+    .page {
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      height: 100%;
+      position: absolute;
+      top: 0;
+      left: 0;
+    }
+
+    .active {
+      display: flex;
+    }
+
+    button {
+      padding: 15px 30px;
+      font-size: 24px;
+      background: #ff66b2;
+      border: none;
+      border-radius: 10px;
+      color: white;
+      cursor: pointer;
+      animation: bounce 1.5s infinite;
+      margin-top: 20px;
+    }
+
+    @keyframes bounce {
+      0%, 20%, 50%, 80%, 100% { transform: translateY(0); }
+      40% { transform: translateY(-15px); }
+      60% { transform: translateY(-8px); }
+    }
+
+    .balloon {
+      position: absolute;
+      border-radius: 50%;
+      animation: floatUp 5s linear infinite;
+      opacity: 0.9;
+    }
+
+    @keyframes floatUp {
+      0% { bottom: -100px; transform: translateX(0) rotate(0deg);}
+      50% { transform: translateX(50px) rotate(15deg);}
+      100% { bottom: 100%; transform: translateX(-50px) rotate(-15deg);}
+    }
+
+    .confetti {
+      position: absolute;
+      width: 10px;
+      height: 10px;
+      opacity: 0.9;
+      animation: fall 4s linear infinite;
+    }
+
+    @keyframes fall {
+      0% { transform: translateY(-10px) rotate(0deg); }
+      100% { transform: translateY(100vh) rotate(360deg); }
+    }
+
+    #happyMessage {
+      font-size: 60px;
+      color: #ff3399;
+      opacity: 0; /* hidden initially */
+      text-align: center;
+      margin-top: 20px;
+      transition: opacity 1s, transform 1s;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Page 1: First button -->
+  <div id="page1" class="page active">
+    <button id="firstBtn">Aese kia dekh rhi ho, click kro na</button>
+  </div>
+
+  <!-- Page 2: Loading page -->
+  <div id="page2" class="page">
+    <h3>OOPS </h3>
+    <h2>Apki saari property mere naam ho chuki he ab</h2>
+    <img src="me.png" alt="Loading Image" style="width:160px; margin-top:18px; border-radius:10px;">
+    <button id="secondBtn">CHLO DUBARA CLICK KRO</button>
+      <img src="m.jpg" alt="Surprise Image" style="width:200px; margin-top:20px; border-radius:10px;">
+  </div>
+
+  <!-- Page 3: Happy Birthday page -->
+  <div id="page3" class="page">
+    <div id="balloonsContainer"></div>
+    <div id="confettiContainer"></div>
+    <div id="happyMessage">Happy Birthday, Ikloti Bhabhi 🎉💖</div>
+  </div>
+
+  <script>
+    const page1 = document.getElementById('page1');
+    const page2 = document.getElementById('page2');
+    const page3 = document.getElementById('page3');
+
+    const firstBtn = document.getElementById('firstBtn');
+    const secondBtn = document.getElementById('secondBtn');
+    const message = document.getElementById('happyMessage');
+    const balloonsContainer = document.getElementById('balloonsContainer');
+    const confettiContainer = document.getElementById('confettiContainer');
+
+    // First button click → go to page2
+    firstBtn.addEventListener('click', () => {
+      page1.classList.remove('active');
+      page2.classList.add('active');
+    });
+
+    // Second button click → go to page3 and show animation
+    secondBtn.addEventListener('click', () => {
+      page2.classList.remove('active');
+      page3.classList.add('active');
+
+      // Create balloons
+      for (let i = 0; i < 20; i++) {
+        const balloon = document.createElement('div');
+        balloon.classList.add('balloon');
+        balloon.style.left = Math.random() * window.innerWidth + 'px';
+        balloon.style.background = `hsl(${Math.random() * 360}, 70%, 60%)`;
+        balloon.style.width = 30 + Math.random() * 40 + 'px';
+        balloon.style.height = 40 + Math.random() * 50 + 'px';
+        balloon.style.animationDuration = 3 + Math.random() * 5 + 's';
+        balloonsContainer.appendChild(balloon);
+      }
+
+      // Create confetti
+      for (let i = 0; i < 50; i++) {
+        const confetti = document.createElement('div');
+        confetti.classList.add('confetti');
+        confetti.style.left = Math.random() * window.innerWidth + 'px';
+        confetti.style.background = `hsl(${Math.random() * 360}, 70%, 50%)`;
+        confetti.style.animationDelay = Math.random() * 2 + 's';
+        confetti.style.width = 5 + Math.random() * 10 + 'px';
+        confetti.style.height = 5 + Math.random() * 10 + 'px';
+        confettiContainer.appendChild(confetti);
+      }
+
+      // Show message
+      message.style.opacity = 1;
+      message.style.transform = 'scale(1.2)';
+    });
+  </script>
+</body>
+</html>
